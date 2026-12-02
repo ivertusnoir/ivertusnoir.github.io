@@ -124,6 +124,7 @@
 
 	<link rel="preload" href="assets/css/fonts/InterTight-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 	<link rel="preload" href="assets/css/fonts/GeistMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="preload" href="images/onyx_thumbnail.png" as="image" fetchpriority="high">
 	<link rel="stylesheet" href="assets/css/main.css?v=4">
 
 	<script>
@@ -134,6 +135,39 @@
 	})();
 	</script>
 	<style>
+	/* Above-the-fold compression: collapse #banner to top 20-25% of viewport so Project 01 (MONTALE ONYX) renders immediately on load */
+	#banner {
+		min-height: 0 !important;
+		height: auto !important;
+		padding-top: clamp(4.75rem, 8.5vh, 6rem) !important;
+		padding-bottom: clamp(.9rem, 2vh, 1.5rem) !important;
+		gap: clamp(.65rem, 1.4vh, 1.1rem) !important;
+		justify-content: flex-start !important;
+	}
+	#banner .hero-statement {
+		font-size: clamp(1.65rem, 3.2vw, 2.85rem) !important;
+		line-height: 1.03 !important;
+		margin-top: 0 !important;
+		margin-bottom: clamp(.6rem, 1.3vh, 1rem) !important;
+	}
+	#banner .banner-footer {
+		margin-top: 0 !important;
+		padding-top: 0 !important;
+	}
+	#banner .scroll-arrow {
+		display: none !important;
+	}
+	#work {
+		padding-top: 0 !important;
+		margin-top: 0 !important;
+	}
+	#work > .project:first-child {
+		padding-top: clamp(.75rem, 1.8vh, 1.4rem) !important;
+		margin-top: 0 !important;
+	}
+	#work > .project:first-child .project-header {
+		margin-bottom: clamp(.65rem, 1.4vh, 1.15rem) !important;
+	}
 	/* Project media: restore the existing smooth carousel slide transitions. */
 	.media-strip .slide { transition: transform .62s var(--ease-io), opacity .42s var(--ease-out), filter .42s ease, clip-path .58s var(--ease-out), border-color .35s ease; }
 	/* Keep the ONYX-only framing correction scoped to Project 01; vertical OOH assets use their original project CSS. */
@@ -446,7 +480,7 @@
 		} else {
 			var io = new IntersectionObserver(function (entries) {
 				entries.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
-			}, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+			}, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
 			each(targets, function (el) { io.observe(el); });
 		}
 
@@ -533,7 +567,7 @@
 
 			new IntersectionObserver(function (entries) {
 				entries.forEach(function (e) { stripIsVisible = e.isIntersecting; syncVideos(); });
-			}, { threshold: 0.1 }).observe(strip);
+			}, { threshold: 0.05 }).observe(strip);
 
 			function syncVideos() {
 				slides.forEach(function (s, idx) {
@@ -661,8 +695,8 @@
 			lastY = y;
 			var mHero = d.querySelector('#home-view [data-intro]');
 			if (!reduce && !aboutMode && mHero && banner.offsetHeight > 0) {
-				var p = clamp(y / banner.offsetHeight, 0, 1);
-				mHero.style.transform = 'translate3d(0,' + (-p * 10).toFixed(2) + 'vh,0)';
+				var p = clamp(y / Math.max(banner.offsetHeight, 240), 0, 1);
+				mHero.style.transform = 'translate3d(0,' + (-p * 4).toFixed(2) + 'vh,0)';
 				mHero.style.opacity = (1 - p * 1.1).toFixed(3);
 			}
 			if (!reduce && !aboutMode) each(strips, function (s) {
@@ -679,7 +713,7 @@
 		/* ---------- 7. Instant reveal: zero blocking preloader ---------- */
 		root.classList.remove('loading');
 		root.classList.add('ready');
-		each(d.querySelectorAll('[data-intro]'), function (h) { h.classList.add('in'); });
+		each(d.querySelectorAll('[data-intro], #work > .project:first-child .media-strip, #work > .project:first-child h2[data-split]'), function (h) { h.classList.add('in'); });
 		var initHash = location.hash;
 		if (initHash && initHash !== '#about' && initHash !== '#banner') jump(initHash, false);
 	})();
