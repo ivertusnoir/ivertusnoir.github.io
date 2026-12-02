@@ -122,16 +122,14 @@
 	</script>
 	<!-- SEO:END -->
 
-	</script>
 	<link rel="preload" href="assets/css/fonts/InterTight-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 	<link rel="preload" href="assets/css/fonts/GeistMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 	<link rel="stylesheet" href="assets/css/main.css?v=4">
 
 	<script>
 	(function () {
-		var r = document.documentElement; r.classList.add('js');
-		/* loader plays on every direct visit; it is skipped only when arriving from another page of this site */
-		try { if (document.referrer.indexOf(location.origin) === 0) r.classList.add('skip-intro'); } catch (e) {}
+		var r = document.documentElement;
+		r.classList.add('js', 'skip-intro');
 		if (location.hash === '#about') r.classList.add('is-about-open');
 	})();
 	</script>
@@ -148,11 +146,6 @@
 </head>
 
 <body>
-
-	<div id="loader" aria-hidden="true">
-		<span class="loader-location">ANKARA, TR</span>
-		<div id="counter-element">000</div>
-	</div>
 
 	<header id="header">
 		<div class="header-inner">
@@ -193,11 +186,12 @@
 			</div>
 		</section>
 
-		<!-- SHOWREEL: drop your file at videos/muratgorkem_showreel.mp4 (30–45s, under ~10 MB). Section stays hidden until it loads. -->
-		<section id="reel" class="reel" hidden aria-label="Showreel">
+		<!-- SHOWREEL: Uncomment only after uploading videos/muratgorkem_showreel.mp4 (compressed under ~8 MB).
+		<section id="reel" class="reel" aria-label="Showreel">
 			<div class="reel-head"><span class="mono-label">Showreel — 2026</span></div>
-			<div class="reel-frame"><video loop muted playsinline preload="auto" src="videos/muratgorkem_showreel.mp4" aria-label="Showreel"></video></div>
+			<div class="reel-frame"><video loop muted playsinline preload="none" data-src="videos/muratgorkem_showreel.mp4" aria-label="Showreel"></video></div>
 		</section>
+		-->
 
 		<main id="work">
 
@@ -216,14 +210,14 @@
 				<div class="media-strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Montale Onyx project media">
 					<div class="track">
 						<div class="slide" data-click-sound>
-							<video muted playsinline preload="metadata" poster="images/onyx_thumbnail.png" aria-label="Montale Onyx 3D teaser">
-								<source src="videos/onyx_output_av1.webm" type="video/webm">
-								<source src="videos/onyx_fallback_720p.mp4" type="video/mp4">
+							<video muted playsinline preload="none" poster="images/onyx_thumbnail.png" aria-label="Montale Onyx 3D teaser">
+								<source data-src="videos/onyx_output_av1.webm" type="video/webm">
+								<source data-src="videos/onyx_fallback_720p.mp4" type="video/mp4">
 							</video>
 						</div>
 						<div class="slide" data-click-sound>
-							<video muted playsinline preload="metadata" poster="images/onyx_thumbnail.png" class="vertical-asset" aria-label="Montale Onyx alternate video">
-								<source src="videos/video_2.mp4" type="video/mp4">
+							<video muted playsinline preload="none" poster="images/onyx_thumbnail.png" class="vertical-asset" aria-label="Montale Onyx alternate video">
+								<source data-src="videos/video_2.mp4" type="video/mp4">
 							</video>
 						</div>
 						<div class="slide">
@@ -233,7 +227,7 @@
 					<button type="button" class="next-pointer" aria-label="Next project frame">
 						<svg viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
 							<path d="M2 8h13M10 3l5 5-5 5"/>
-					</svg>
+						</svg>
 					</button>
 				</div>
 
@@ -245,7 +239,8 @@
 					</div>
 				</div>
 			</article>
-<!-- Project 02 -->
+
+			<!-- Project 02 -->
 			<article class="project">
 				<div class="project-header">
 					<div class="project-title-wrap">
@@ -259,8 +254,8 @@
 
 				<div class="media-strip strip-square" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Young Ones Vote project media">
 					<div class="track">
-						<div class="slide" data-click-sound><video muted playsinline preload="metadata" poster="images/murat-gorkem-vote-hud.jpg" aria-label="Young Ones vote campaign, mockup" class="vertical-asset" src="videos/murat-gorkem-vote-mockup.mp4"></video></div>
-						<div class="slide" data-click-sound><video muted playsinline preload="metadata" poster="images/murat-gorkem-vote-hud.jpg" aria-label="Young Ones vote campaign, OOH" class="vertical-asset" src="videos/murat-gorkem-vote-ooh.mp4"></video></div>
+						<div class="slide" data-click-sound><video muted playsinline preload="none" poster="images/murat-gorkem-vote-hud.jpg" aria-label="Young Ones vote campaign, mockup" class="vertical-asset" data-src="videos/murat-gorkem-vote-mockup.mp4"></video></div>
+						<div class="slide" data-click-sound><video muted playsinline preload="none" poster="images/murat-gorkem-vote-hud.jpg" aria-label="Young Ones vote campaign, OOH" class="vertical-asset" data-src="videos/murat-gorkem-vote-ooh.mp4"></video></div>
 						<div class="slide"><img src="images/murat-gorkem-vote-hud.jpg" class="vertical-asset" alt="Young Ones campaign: HUD ring interface detail" loading="lazy" decoding="async"></div>
 					</div>
 					<button type="button" class="next-pointer" aria-label="Next project frame">
@@ -268,7 +263,7 @@
 							<path d="M2 8h13M10 3l5 5-5 5"/>
 						</svg>
 					</button>
-				</div> 
+				</div>
 
 				<div class="project-details reveal">
 					<ul class="project-meta-unlabeled" aria-label="Project specifications"><li>Brief-based · Out-of-home motion</li><li>Design, motion &amp; compositing</li><li>After Effects, ComfyUI</li><li class="is-muted">2026</li></ul>
@@ -278,7 +273,8 @@
 					</div>
 				</div>
 			</article>
-			
+
+			<!-- Project 03 -->
 			<article class="project">
 				<div class="project-header">
 					<div class="project-title-wrap">
@@ -292,7 +288,7 @@
 
 				<div class="media-strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="NOIRE project media">
 					<div class="track">
-						<div class="slide" data-click-sound><video muted playsinline preload="metadata" poster="images/muratgorkem_NOIRE_art1.jpg" aria-label="NOIRE audio-visual study" src="videos/muratgorkem_NOIRE_websitecut.mp4"></video></div>
+						<div class="slide" data-click-sound><video muted playsinline preload="none" poster="images/muratgorkem_NOIRE_art1.jpg" aria-label="NOIRE audio-visual study" data-src="videos/muratgorkem_NOIRE_websitecut.mp4"></video></div>
 						<div class="slide"><img src="images/muratgorkem_NOIRE_art1.jpg" alt="NOIRE still: monochrome concrete pillar with a typographic overlay" loading="lazy" decoding="async"></div>
 						<div class="slide"><img src="images/muratgorkem_NOIRE_art2.jpg" alt="NOIRE still: monochrome ring-shaped object in a concrete space" loading="lazy" decoding="async"></div>
 					</div>
@@ -313,9 +309,9 @@
 			</article>
 
 			<!-- TEMPLATE: copy an <article class="project"> block to add work. For a process/breakdown clip, add one more
-			     <div class="slide" data-click-sound><video muted playsinline preload="metadata" poster="images/x.jpg" src="videos/x-breakdown.mp4"></video></div> to a .track. -->
+			     <div class="slide" data-click-sound><video muted playsinline preload="none" poster="images/x.jpg" data-src="videos/x-breakdown.mp4"></video></div> to a .track. -->
 
-		</main> 
+		</main>
 	</div>
 
 	<!-- ==================== SEPARATE ABOUT PAGE VIEW ==================== -->
@@ -349,7 +345,7 @@
 						</div>
 						<div>
 							<h3>Tools</h3>
-							<p>After Effects, Premiere Pro, Photoshop, Illustrator, Blender, ComfyUI, Kling AI, and Ableton Live (original scoring & sound design).</p>
+							<p>After Effects, Premiere Pro, Photoshop, Illustrator, Blender, ComfyUI, Kling AI, and Ableton Live (original scoring &amp; sound design).</p>
 						</div>
 					</div>
 					<!-- ADD from your CV: a short experience / education list here. -->
@@ -392,9 +388,25 @@
 		var each = function (l, f) { Array.prototype.forEach.call(l, f); };
 		var pad = function (n, l) { n = String(n); while (n.length < (l || 2)) n = '0' + n; return n; };
 		var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
-		var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-		var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
 		var allVideos = [];
+
+		/* Lazy-hydrate video sources strictly on first active view or manual play */
+		function hydrateVideo(v) {
+			if (v._hydrated) return;
+			v._hydrated = true;
+			var ds = v.getAttribute('data-src');
+			if (ds) { v.setAttribute('src', ds); v.removeAttribute('data-src'); }
+			each(v.querySelectorAll('source[data-src]'), function (srcEl) {
+				srcEl.setAttribute('src', srcEl.getAttribute('data-src'));
+				srcEl.removeAttribute('data-src');
+			});
+			v.load();
+		}
+		function play(v) {
+			hydrateVideo(v);
+			var p = v.play();
+			if (p && p.catch) p.catch(function () {});
+		}
 
 		/* ---------- 1. Split text into masked words / characters ---------- */
 		function split(el) {
@@ -452,12 +464,16 @@
 				if (v.muted) { allVideos.forEach(function (o) { o.muted = true; }); v.muted = false; }
 				else v.muted = true;
 			});
-			/* ONYX: click anywhere on the video frame = sound on + restart from 0:00 (click again = mute) */
+			/* Click active video frame = sound on + restart from 0:00 (click again = mute) */
 			if (clickSound) host.addEventListener('click', function () {
 				if (!host.classList.contains('is-active') || host._wasDragged()) return;
 				if (v.muted) {
 					allVideos.forEach(function (o) { o.muted = true; });
-					v.muted = false; v.currentTime = 0; v._userPaused = false; play(v);
+					hydrateVideo(v);
+					v.muted = false;
+					if (v.readyState >= 1) v.currentTime = 0;
+					v._userPaused = false;
+					play(v);
 				} else v.muted = true;
 			});
 			pp.addEventListener('click', function () {
@@ -479,15 +495,17 @@
 		/* autoplay only when on screen; reduced-motion users press play themselves */
 		function autoplay(v, on) {
 			if (on) { if (!v._userPaused && (!reduce || v._userPlayed)) play(v); }
-			else { v.pause(); v._userPaused = false; v.muted = true; }
+			else {
+				if (!v.paused) v.pause();
+				v._userPaused = false;
+				v.muted = true;
+			}
 		}
 
-		/* Showreel: stays hidden until the file actually loads */
+		/* Showreel: initializes only when uncommented in markup */
 		var reel = d.getElementById('reel'), rv = reel && reel.querySelector('video');
 		if (rv) {
 			addControls(reel.querySelector('.reel-frame'), rv);
-			var showReel = function () { reel.hidden = false; };
-			if (rv.readyState >= 2) showReel(); else rv.addEventListener('loadeddata', showReel, { once: true });
 			if ('IntersectionObserver' in window) {
 				new IntersectionObserver(function (es) { autoplay(rv, es[0].isIntersecting); }, { threshold: 0.25 }).observe(reel);
 			}
@@ -530,9 +548,8 @@
 					var wrap = !first && Math.abs(k - prev[i]) > 1;
 					if (wrap) s.style.transition = 'none';
 					s.style.setProperty('--k', k);
-					var becameActive = (k === 0 && prev[i] !== 0 && !first);
 					s.classList.toggle('is-active', k === 0);
-										if (wrap) { void s.offsetWidth; s.style.transition = ''; }
+					if (wrap) { void s.offsetWidth; s.style.transition = ''; }
 					prev[i] = k;
 				});
 				if (count) count.textContent = pad(a + 1) + ' / ' + pad(n);
@@ -659,46 +676,14 @@
 		addEventListener('resize', onScroll);
 		onScroll();
 
-		/* ---------- 7. Intro: first visit per session only (~1s), gated on real assets ---------- */
-		var loader = d.getElementById('loader'), counter = d.getElementById('counter-element');
-		var fonts = (d.fonts && d.fonts.ready) ? d.fonts.ready : Promise.resolve();
-		var reelReady = new Promise(function (r) {
-			if (!rv || rv.readyState >= 2) return r();
-			rv.addEventListener('loadeddata', r, { once: true });
-			rv.addEventListener('error', r, { once: true });
-		});
-		var skip = root.classList.contains('skip-intro') || reduce || !loader;
-		var gated = false;
-		Promise.race([Promise.all([fonts, reelReady]), wait(skip ? 1200 : 2400)]).then(function () { gated = true; });
-
-		function ready() {
-			root.classList.remove('loading');
-			root.classList.add('ready');
-			each(d.querySelectorAll('[data-intro]'), function (h) { h.classList.add('in'); });
-			if (loader) setTimeout(function () { loader.remove(); }, 600);
-			var h = location.hash;
-			if (h && h !== '#about' && h !== '#banner') jump(h, false);
-		}
-		if (skip) {
-			if (loader) loader.remove();
-			(function w() { gated ? ready() : rAF(w); })();
-		} else {
-			root.classList.add('loading');
-			var t0 = performance.now(), D = 1000, bail = false;
-			var quit = function () { bail = true; };
-			loader.addEventListener('click', quit);
-			addEventListener('keydown', quit);
-			(function step(now) {
-				var p = clamp((now - t0) / D, 0, 1), e = 1 - Math.pow(1 - p, 3);
-				counter.textContent = pad(Math.round((gated ? e : Math.min(e, 0.92)) * 100), 3);
-				if (!bail && (p < 1 || !gated)) return rAF(step);
-				counter.textContent = '100';
-				setTimeout(function () { loader.classList.add('done'); setTimeout(ready, 450); }, 150);
-			})(t0);
-		}
+		/* ---------- 7. Instant reveal: zero blocking preloader ---------- */
+		root.classList.remove('loading');
+		root.classList.add('ready');
+		each(d.querySelectorAll('[data-intro]'), function (h) { h.classList.add('in'); });
+		var initHash = location.hash;
+		if (initHash && initHash !== '#about' && initHash !== '#banner') jump(initHash, false);
 	})();
 	</script>
-
 
 </body>
 </html>
