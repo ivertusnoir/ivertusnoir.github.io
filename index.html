@@ -124,50 +124,16 @@
 
 	<link rel="preload" href="assets/css/fonts/InterTight-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 	<link rel="preload" href="assets/css/fonts/GeistMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="preload" href="images/onyx_thumbnail.png" as="image" fetchpriority="high">
 	<link rel="stylesheet" href="assets/css/main.css?v=4">
 
 	<script>
 	(function () {
 		var r = document.documentElement;
 		r.classList.add('js', 'skip-intro');
-		if (location.hash === '#about') r.classList.add('is-about-open');
+		if (location.hash === '#about' || location.hash === '#about-details') r.classList.add('is-about-open');
 	})();
 	</script>
 	<style>
-	/* Above-the-fold compression: collapse #banner to top 20-25% of viewport so Project 01 (MONTALE ONYX) renders immediately on load */
-	#banner {
-		min-height: 0 !important;
-		height: auto !important;
-		padding-top: clamp(4.75rem, 8.5vh, 6rem) !important;
-		padding-bottom: clamp(.9rem, 2vh, 1.5rem) !important;
-		gap: clamp(.65rem, 1.4vh, 1.1rem) !important;
-		justify-content: flex-start !important;
-	}
-	#banner .hero-statement {
-		font-size: clamp(1.65rem, 3.2vw, 2.85rem) !important;
-		line-height: 1.03 !important;
-		margin-top: 0 !important;
-		margin-bottom: clamp(.6rem, 1.3vh, 1rem) !important;
-	}
-	#banner .banner-footer {
-		margin-top: 0 !important;
-		padding-top: 0 !important;
-	}
-	#banner .scroll-arrow {
-		display: none !important;
-	}
-	#work {
-		padding-top: 0 !important;
-		margin-top: 0 !important;
-	}
-	#work > .project:first-child {
-		padding-top: clamp(.75rem, 1.8vh, 1.4rem) !important;
-		margin-top: 0 !important;
-	}
-	#work > .project:first-child .project-header {
-		margin-bottom: clamp(.65rem, 1.4vh, 1.15rem) !important;
-	}
 	/* Project media: restore the existing smooth carousel slide transitions. */
 	.media-strip .slide { transition: transform .62s var(--ease-io), opacity .42s var(--ease-out), filter .42s ease, clip-path .58s var(--ease-out), border-color .35s ease; }
 	/* Keep the ONYX-only framing correction scoped to Project 01; vertical OOH assets use their original project CSS. */
@@ -183,7 +149,7 @@
 
 	<header id="header">
 		<div class="header-inner">
-			<a href="#banner" class="brand" data-nav-work>
+			<a href="#work" class="brand" data-nav-work>
 				<svg class="brand-mark" viewBox="0 0 120 96" fill="none" aria-hidden="true">
 					<path d="M14 31L60 13L106 31L60 48L14 31Z" stroke="#FF0000" stroke-width="6.5" stroke-linejoin="miter"/>
 					<path d="M14 65L60 48L106 65L60 83L14 65Z" stroke="#FF0000" stroke-width="6.5" stroke-linejoin="miter"/>
@@ -204,21 +170,6 @@
 
 	<!-- ==================== MAIN WORK VIEW ==================== -->
 	<div id="home-view">
-
-		<section id="banner">
-			<h1 class="hero-statement" data-split="chars" data-intro>visual communication,<br>motion design,<br>sound design.</h1>
-			<div class="banner-footer">
-				<p class="status"><span class="status-dot" aria-hidden="true"></span>Available for roles &amp; collaborations <span class="muted">· Ankara, TR (GMT+3)</span></p>
-				<a href="#work" class="scroll-arrow" aria-label="Scroll to work">
-					<span class="scroll-arrow-track">
-						<svg class="scroll-arrow-svg" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
-							<path class="arrow-stem" d="M10 2v21"/>
-							<path class="arrow-head" d="M4 17l6 6 6-6"/>
-						</svg>
-					</span>
-				</a>
-			</div>
-		</section>
 
 		<!-- SHOWREEL: Uncomment only after uploading videos/muratgorkem_showreel.mp4 (compressed under ~8 MB).
 		<section id="reel" class="reel" aria-label="Showreel">
@@ -350,9 +301,25 @@
 
 	<!-- ==================== SEPARATE ABOUT PAGE VIEW ==================== -->
 	<section id="about-page" aria-hidden="true">
+		<section id="about-intro">
+			<h1 class="hero-statement" data-split="chars" data-intro>visual communication,<br>motion design,<br>sound design.</h1>
+			<div class="banner-footer">
+				<p class="status"><span class="status-dot" aria-hidden="true"></span>Available for roles &amp; collaborations <span class="muted">· Ankara, TR (GMT+3)</span></p>
+				<a href="#about-details" class="scroll-arrow" aria-label="Scroll to about">
+					<span class="scroll-arrow-track">
+						<svg class="scroll-arrow-svg" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+							<path class="arrow-stem" d="M10 2v21"/>
+							<path class="arrow-head" d="M4 17l6 6 6-6"/>
+						</svg>
+					</span>
+				</a>
+			</div>
+		</section>
+
+		<div id="about-details" class="about-detail">
 		<div class="about-page-inner">
 			<div class="about-hero">
-				<h1 class="about-headline" data-split="words" data-intro>Motion and sound designer, crafting high-contrast kinetic work.</h1>
+				<h1 class="about-headline" data-split="words">Motion and sound designer, crafting high-contrast kinetic work.</h1>
 			</div>
 
 			<div class="project-details about-grid reveal">
@@ -392,6 +359,7 @@
 					</div>
 				</div>
 			</div>
+		</div>
 		</div>
 	</section>
 
@@ -480,7 +448,7 @@
 		} else {
 			var io = new IntersectionObserver(function (entries) {
 				entries.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
-			}, { threshold: 0.05, rootMargin: '0px 0px -2% 0px' });
+			}, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
 			each(targets, function (el) { io.observe(el); });
 		}
 
@@ -567,7 +535,7 @@
 
 			new IntersectionObserver(function (entries) {
 				entries.forEach(function (e) { stripIsVisible = e.isIntersecting; syncVideos(); });
-			}, { threshold: 0.05 }).observe(strip);
+			}, { threshold: 0.1 }).observe(strip);
 
 			function syncVideos() {
 				slides.forEach(function (s, idx) {
@@ -648,7 +616,7 @@
 			each(navLinks, function (l) { l.classList.toggle('is-current', l.getAttribute('href') === (aboutMode ? '#about' : '#work')); });
 		}
 		function jump(id, smooth) {
-			var el = id && id !== '#banner' ? d.querySelector(id) : null;
+			var el = id && id !== '#banner' && id !== '#work' ? d.querySelector(id) : null;
 			scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY : 0, behavior: smooth && !reduce ? 'smooth' : 'auto' });
 		}
 		function setView(on, done) {
@@ -658,9 +626,10 @@
 				aboutMode = on;
 				root.classList.toggle('is-about-open', on);
 				paintNav(); scrollTo(0, 0);
-				each(d.querySelectorAll(on ? '#about-page .reveal, #about-page [data-split]' : '#home-view [data-intro]'), function (el) {
-					el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+				each(d.querySelectorAll(on ? '#about-intro [data-split]' : '#nothing'), function (el) {
+					el.classList.remove('in'); void el.offsetWidth; if (on) el.classList.add('in');
 				});
+				if (on) each(d.querySelectorAll('.about-detail .reveal, .about-detail [data-split]'), function (el) { el.classList.remove('in'); });
 				root.classList.remove('is-switching');
 				setTimeout(function () { switching = false; if (done) done(); }, 450);
 			}, 360);
@@ -668,9 +637,10 @@
 		function route(smooth) {
 			var h = location.hash;
 			if (h === '#contact') return jump(h, smooth);
-			var want = h === '#about';
-			if (want !== aboutMode) setView(want, function () { if (!want) jump(h, true); });
-			else jump(want ? null : h, smooth);
+			var toDetails = h === '#about-details';
+			var want = h === '#about' || toDetails;
+			if (want !== aboutMode) setView(want, function () { if (!want) jump(h, true); else if (toDetails) jump(h, true); });
+			else jump(want ? (toDetails ? h : null) : h, smooth);
 		}
 		each(d.querySelectorAll('a[href^="#"]'), function (link) {
 			link.addEventListener('click', function (e) {
@@ -685,7 +655,7 @@
 		paintNav();
 
 		/* ---------- 6. Header hide, hero drift, image parallax ---------- */
-		var header = d.getElementById('header'), banner = d.getElementById('banner');
+		var header = d.getElementById('header'), banner = d.getElementById('about-intro');
 		var strips = d.querySelectorAll('.media-strip'), lastY = scrollY, ticking = false;
 		function onScroll() {
 			ticking = false;
@@ -693,10 +663,10 @@
 			if (y < 120 || dy < -4) header.classList.remove('is-hidden');
 			else if (dy > 4) header.classList.add('is-hidden');
 			lastY = y;
-			var mHero = d.querySelector('#home-view [data-intro]');
-			if (!reduce && !aboutMode && mHero && banner.offsetHeight > 0) {
-				var p = clamp(y / Math.max(banner.offsetHeight, 240), 0, 1);
-				mHero.style.transform = 'translate3d(0,' + (-p * 4).toFixed(2) + 'vh,0)';
+			var mHero = d.querySelector('#about-intro [data-intro]');
+			if (!reduce && aboutMode && mHero && banner.offsetHeight > 0) {
+				var p = clamp(y / banner.offsetHeight, 0, 1);
+				mHero.style.transform = 'translate3d(0,' + (-p * 10).toFixed(2) + 'vh,0)';
 				mHero.style.opacity = (1 - p * 1.1).toFixed(3);
 			}
 			if (!reduce && !aboutMode) each(strips, function (s) {
@@ -713,7 +683,7 @@
 		/* ---------- 7. Instant reveal: zero blocking preloader ---------- */
 		root.classList.remove('loading');
 		root.classList.add('ready');
-		each(d.querySelectorAll('[data-intro], #work > .project:first-child .media-strip, #work > .project:first-child h2[data-split]'), function (h) { h.classList.add('in'); });
+		each(d.querySelectorAll('[data-intro]'), function (h) { h.classList.add('in'); });
 		var initHash = location.hash;
 		if (initHash && initHash !== '#about' && initHash !== '#banner') jump(initHash, false);
 	})();
